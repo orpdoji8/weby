@@ -4,7 +4,7 @@
 
 ### Goal
 
-Set up the local development environment on the MacBook Air and scaffold the first version of the unnamed storefront project under the temporary folder name `weby`.
+Set up the local development environment on the MacBook Air, scaffold the first version of the unnamed storefront project under the temporary folder name `weby`, and create the first Git/GitHub checkpoint.
 
 ### Completed
 
@@ -31,22 +31,34 @@ Set up the local development environment on the MacBook Air and scaffold the fir
   * pnpm package manager
 * Handled pnpm’s blocked build-script warning by approving the required build packages for the fresh Next.js install.
 * Installed project dependencies successfully.
+* Added the core documentation files:
+
+  * `BLUEPRINT.md`
+  * `DEV_PROCESS.md`
+  * `DAILY_LOG.md`
+* Updated the global Git username and email so commits use the correct identity.
+* Cleared the old GitHub credential issue.
+* Set up GitHub authentication through GitHub CLI using browser login.
+* Confirmed GitHub authentication works for the current account.
+* Created the first Git checkpoint and connected the project to GitHub.
 
 ### Tested
 
 * Ran the local Next.js development server with `pnpm dev`.
 * Opened `http://localhost:3000`.
 * Confirmed the default Next.js starter page loads successfully in the browser.
+* Confirmed Git is configured with the correct user identity.
+* Confirmed GitHub authentication works through GitHub CLI.
 
 ### Notes
 
 * The project is temporarily named `weby`. The public-facing website or brand name can be changed later.
 * The project is still at the scaffold stage. No storefront-specific pages or custom folder skeleton have been added yet.
 * Node.js `v24.16.0` is working for now. If compatibility issues appear later with Next.js, Prisma, or other tooling, the project can switch to a different Node LTS version through `nvm`.
+* GitHub login was handled through GitHub CLI because the GitHub account uses Google login and does not use a normal password for command-line authentication.
 * No database, Prisma setup, admin area, or eBay API integration was added today.
-* This is a good stopping checkpoint because the environment is verified and the starter app runs locally.
+* This is a clean stopping checkpoint because the environment is verified, the starter app runs locally, documentation files exist, and GitHub is set up.
 
 ### Next Possible Step
 
-Create the project documentation files inside the repo if they are not already there, then add the first storefront folder skeleton for layout components, product components, mock data, types, and route folders.
-
+Create the first storefront folder skeleton for layout components, product components, mock data, types, and route folders. Then confirm the app still runs locally after the structure change.
