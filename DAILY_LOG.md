@@ -62,3 +62,45 @@ Set up the local development environment on the MacBook Air, scaffold the first 
 ### Next Possible Step
 
 Create the first storefront folder skeleton for layout components, product components, mock data, types, and route folders. Then confirm the app still runs locally after the structure change.
+
+## 2026-06-14
+
+### Goal
+
+Create a simple codebase map and begin the first storefront folder skeleton.
+
+### Completed
+
+* Added `CODEBASE_MAP.md` to document the current project structure.
+
+* Confirmed the codebase map should stay factual and reflect the real file structure, not future plans.
+
+* Created the initial storefront folder skeleton:
+
+  * `src/components/layout/`
+  * `src/components/product/`
+  * `src/data/`
+  * `src/lib/`
+  * `src/types/`
+  * `src/app/about/`
+  * `src/app/contact/`
+  * `src/app/shop/`
+  * `src/app/shipping-returns/`
+
+* Created placeholder files for layout components, product components, mock data, shared utilities, shared product types, and basic route pages.
+
+### Tested
+
+* Ran the file and folder creation commands successfully with no errors.
+* Ran `pnpm dev`.
+* Confirmed the local development server still runs.
+
+### Notes
+
+* The new files are currently placeholders only.
+* No storefront UI, product data, routing content, database setup, admin area, or eBay API integration has been implemented yet.
+* `CODEBASE_MAP.md` should be updated whenever the real structure changes.
+
+### Next Possible Step
+
+Start filling the placeholder files with minimal working code, beginning with shared product types, mock product data, and basic product card/grid components.
