@@ -1,5 +1,6 @@
 import type { Product } from "@/types/product";
 import { formatPrice } from "@/lib/utils";
+import Link from "next/link";
 
 type ProductCardProps = {
   product: Product;
@@ -7,7 +8,10 @@ type ProductCardProps = {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+    <article
+      id={product.slug}
+      className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+    >
       <div className="flex aspect-square items-center justify-center rounded-lg bg-gray-100">
         <span className="text-sm text-gray-400">Product Image</span>
       </div>
@@ -30,14 +34,12 @@ export function ProductCard({ product }: ProductCardProps) {
             {formatPrice(product.price, product.currency)}
           </p>
 
-          <a
-            href={product.ebayUrl}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href={`/products/${product.slug}`}
             className="rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-700"
           >
-            Buy on eBay
-          </a>
+            View Product
+          </Link>
         </div>
       </div>
     </article>

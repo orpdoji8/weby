@@ -14,8 +14,7 @@ export default function ShopPage() {
         </h1>
 
         <p className="mt-4 max-w-2xl text-gray-600">
-          Browse products from the storefront. Purchases are completed through
-          the linked eBay listings.
+          Browse a small static product catalog built from mock storefront data.
         </p>
       </section>
 

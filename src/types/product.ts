@@ -4,10 +4,8 @@ export type Product = {
   slug: string;
   price: number;
   currency: string;
-  image: string;
   category: string;
   condition: string;
   shortDescription: string;
-  ebayUrl: string;
   isFeatured: boolean;
 };
