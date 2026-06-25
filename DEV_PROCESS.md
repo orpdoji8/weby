@@ -25,11 +25,13 @@ A session is successful if it leaves the project in a clearer, safer, or more fu
 
 ## 3. Core Project Files
 
-The project should maintain three main documentation files:
+The project should maintain five main documentation files:
 
-- `BLUEPRINT.md` — the product vision, feature scope, architecture, and long-term direction.
-- `DEV_PROCESS.md` — the development workflow and project rules.
-- `DAILY_LOG.md` — dated session notes recording what was done, tested, and planned next.
+- `BLUEPRINT.md` — product vision, feature scope, architecture, and long-term direction.
+- `DEV_PROCESS.md` — human development workflow and project rules.
+- `DAILY_LOG.md` — dated session history and checkpoints.
+- `CODEBASE_MAP.md` — current real file structure and file purposes.
+- `AGENTS.md` — Codex/project-agent instructions and restrictions.
 
 No separate daily progress files are needed. All session updates should go into `DAILY_LOG.md`.
 
@@ -193,3 +195,17 @@ A session can stop when any of the following is true:
 - The next step is clearly written down.
 
 The project does not need to force large progress every day.
+
+## 14. Codex-Assisted Development Rule
+
+Codex may be used for scoped implementation, review, debugging, or documentation tasks.
+
+Before Codex starts, the human should define the goal, boundaries, and restricted areas. Codex prompts should be narrow and should mention the files or feature areas in scope when possible.
+
+Do not ask Codex to build broad features without checkpoints. Review Codex changes before accepting or committing them.
+
+For code changes, run the smallest useful check, usually `pnpm lint` when available. For documentation-only changes, no app command is required unless needed.
+
+Codex should summarize changed files, checks run, and limitations.
+
+`AGENTS.md` should stay relatively stable and should only be updated when Codex workflow rules, restrictions, or agent instructions change.

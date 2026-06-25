@@ -104,3 +104,117 @@ Create a simple codebase map and begin the first storefront folder skeleton.
 ### Next Possible Step
 
 Start filling the placeholder files with minimal working code, beginning with shared product types, mock product data, and basic product card/grid components.
+## 2026-06-14
+
+### Goal
+
+Build the first minimal working storefront using the newly created project structure.
+
+### Completed
+
+* Added shared product type definitions.
+* Added temporary mock product data.
+* Added a price formatting utility.
+* Built reusable product components:
+
+  * `ProductCard`
+  * `ProductGrid`
+
+* Built reusable layout components:
+
+  * `Header`
+  * `Footer`
+
+* Updated the root layout to use the shared header, footer, and page shell.
+* Replaced the default starter homepage with a basic storefront homepage.
+* Added basic working route pages:
+
+  * `/shop`
+  * `/about`
+  * `/contact`
+  * `/shipping-returns`
+
+* Added placeholder product cards with mock categories, prices, descriptions, and “Buy on eBay” buttons.
+
+### Tested
+
+* Ran `pnpm dev`.
+* Confirmed the local development server runs successfully.
+* Confirmed these routes load correctly:
+
+  * `http://localhost:3000`
+  * `http://localhost:3000/shop`
+  * `http://localhost:3000/about`
+  * `http://localhost:3000/contact`
+  * `http://localhost:3000/shipping-returns`
+
+* Confirmed the simple storefront works as intended.
+
+### Notes
+
+* The current product data is mock data only.
+* The eBay links are placeholder links.
+* The storefront is functional but still visually basic.
+* No database, admin area, product detail pages, category pages, or eBay API integration has been added yet.
+
+### Next Possible Step
+
+Create individual product detail pages using the existing mock product slugs, then update product cards so clicking the product title/image opens the local product detail page while the “Buy on eBay” button still opens eBay.
+
+## 2026-06-25
+
+### Goal
+
+Start using Codex as a scoped development assistant and continue building the static storefront MVP.
+
+### Completed
+
+- Used Codex for the first time in this project.
+- Built or cleaned up the static `/shop` product grid using mock product data.
+- Added a minimal dynamic product detail route at `/products/[slug]`.
+- Updated product cards so `View Product` links to the corresponding product detail page.
+- Kept the implementation plain and functionality-focused.
+- Confirmed visual polish should be handled in a separate future session.
+
+### Tested
+
+- `pnpm lint` passed after Codex changes.
+- `/shop` loads with mock product cards.
+- Product cards display placeholder image, category, title, description, price, and `View Product`.
+- `View Product` links to product detail pages.
+
+### Notes
+
+- Codex stayed within the requested scope and did not add database, eBay API, cart, checkout, admin, or account features.
+- The product detail page is intentionally minimal for now.
+- A future session should focus on visual enhancement after core routing and structure are stable.
+- Another future session should add `AGENTS.md` and define a Codex-assisted development workflow for the project.
+
+### Next Possible Step
+
+Create `AGENTS.md` and update the development process so Codex has clear project-specific instructions before larger implementation tasks.
+
+## 2026-06-25
+
+### Goal
+
+Record the Codex documentation and workflow setup for the project.
+
+### Completed
+
+- Created `AGENTS.md` as the project-specific Codex instruction file.
+- Revised `AGENTS.md` so it stays stable and does not act as a current-status tracker.
+- Updated `DEV_PROCESS.md` to include Codex-assisted development workflow.
+- Confirmed `BLUEPRINT.md` remains a product outline and does not need Codex-specific changes.
+
+### Tested
+
+- No app test command was required for documentation-only changes.
+
+### Notes
+
+- No application code was changed in this documentation step.
+
+### Next Possible Step
+
+Use Codex for one small scoped implementation task, likely category pages or product detail page improvement, while following `AGENTS.md` and `DEV_PROCESS.md`.
