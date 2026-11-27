@@ -1,5 +1,7 @@
 # DAILY_LOG.md
 
+> Historical reference from the prior checkout, retained for evidence only. Entries below are unchanged. They do not define the renewed workflow or prove the current Windows setup. Use DEV_PROCESS.md and TASK_REPORT.md for current execution records.
+
 ## 2026-06-11
 
 ### Goal

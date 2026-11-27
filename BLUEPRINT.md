@@ -1,352 +1,194 @@
-# BLUEPRINT.md
+# Weby — Project Blueprint
 
-# eBay-Integrated Storefront Project — Blueprint
+Status: Product direction approved through section-by-section review on 2026-11-26.
 
-## 1. Project Concept
+This document defines agreed product direction. It does not imply that planned features are implemented. CODEBASE_MAP.md will describe actual implementation; TASK_PLAN.md will describe the active assignment and review; TASK_REPORT.md will contain the coding agent's execution evidence. Those companion documents have not yet been composed for the renewed project. The approved workflow is recorded in DEV_PROCESS.md.
 
-This project is a branded e-commerce storefront that displays a merchant’s products on their own website while using eBay as the purchase platform.
+## 1. Project concept
 
-The website should feel like a real independent retail store. Customers can browse products, view product details, learn about the brand, and then click a clear “Buy on eBay” button to complete the transaction through eBay.
+Weby is a branded storefront that presents a merchant's products on its own website while using eBay as the purchase platform. Customers browse products, inspect details, learn about the business, and follow a clear “Buy on eBay” link to complete their purchase on eBay.
 
-The design direction should be clean, product-focused, and similar in spirit to retail brands like Alpine Swiss, without directly copying their website.
+The website complements the merchant's eBay business. eBay integration is a client requirement and a central architectural dependency.
 
-## 2. Core Goal
+## 2. Core goal
 
-The goal is to create a professional storefront that improves product presentation beyond a basic eBay store page.
+- Present the merchant's brand professionally.
+- Organize products into useful shopping categories.
+- Display clear product photography, prices, descriptions, and condition.
+- Build trust through accurate business, contact, shipping, and return information.
+- Direct customers to the correct eBay listing to complete purchases.
+- Allow later expansion without building speculative features now.
 
-The website should:
+## 3. MVP purchase flow
 
-- Present the brand more professionally
-- Organize products by category
-- Display product images, prices, and descriptions clearly
-- Build customer trust through About, Contact, Shipping, and Return pages
-- Redirect customers to eBay for secure purchase completion
-- Allow future expansion into more advanced e-commerce features
+Home → product/category browsing → product detail → Buy on eBay → purchase on eBay.
 
-## 3. MVP Purchase Flow
+The first release does not process payments directly.
 
-The MVP purchase flow should be:
+## 4. Target users
 
-Website homepage → product/category browsing → product detail page → “Buy on eBay” → eBay listing page or checkout flow.
+- Customers seeking a clear, branded way to browse the merchant's products.
+- Customers comfortable completing their purchase on eBay.
+- The merchant/admin organizing and selecting products for the storefront.
 
-The website does not process payments directly during the MVP.
+## 5. Design direction
 
-## 4. Target Users
+Keep the original light retail direction: white or light backgrounds, clear navigation, large product photography, straightforward product cards, category-focused browsing, a strong homepage hero, possible promotional banners, trust/support links, and mobile-friendly layouts. Alpine Swiss remains a reference in spirit, without copying its design.
 
-Primary users:
+Clean means visually clear and organized, not necessarily plain or minimal. Distinctive motion, lighting, hover effects, and other eye-catching interactions are welcome when they preserve product visibility, readability, and intuitive navigation.
 
-- Customers who want to browse the merchant’s products in a cleaner branded environment
-- Customers who are comfortable completing the final purchase through eBay
-- The merchant/admin who wants to display and organize their eBay products on a separate website
+After functional implementation is complete and verified, hold a dedicated, substantial visual refinement phase. Revisit the Vercel Labs documentation and effects used during AWEC development; identify the exact reference before selecting techniques. Effects must support accessibility, reduced-motion preferences, device compatibility, and performance. Initial implementation must already be usable and responsive.
 
-## 5. Design Direction
+Provisional navigation: Home, Shop, New Arrivals, Categories, About, Contact.
 
-The website should use a clean retail design style.
+Illustrative categories: Men, Women, Bags, Accessories, Shoes, Clearance. Final categories depend on the real catalog. Navigation and individual page sections can change during design.
 
-Target traits:
+## 6. Core pages
 
-- White or light background
-- Clear header navigation
-- Large product photography
-- Simple product cards
-- Category-focused browsing
-- Strong homepage hero section
-- Promotional banner area
-- Clean footer with trust and support links
-- Mobile-friendly layout
+| Page | Proposed content and behavior |
+|---|---|
+| Home | Hero, featured categories, new arrivals, best sellers, brand introduction, promotional or seasonal banner |
+| Shop | Product grid, category filter, images, titles, prices, short labels, links to product details; search or basic sorting later |
+| Category | Category title, description, and filtered product grid |
+| Product detail | Images, title, price, condition, description, shipping/return note, Buy on eBay, related products |
+| About | Merchant background, product focus, accurate reasons to trust the business, explanation of purchasing through eBay |
+| Contact | Possible contact form, email, business note, FAQ link |
+| Shipping and returns | Explain that applicable terms appear on the eBay listing and should be reviewed before purchase |
 
-Possible navigation structure:
+Keep these seven page types. Proposed sections and contact methods remain adjustable design choices. Best-seller labels, promotions, and trust statements require real merchant information; do not fabricate claims.
 
-- Home
-- Shop
-- New Arrivals
-- Categories
-- About
-- Contact
+## 7. Admin area
 
-Possible category examples:
+First-release capabilities:
 
-- Men
-- Women
-- Bags
-- Accessories
-- Shoes
-- Clearance
+- Admin login.
+- Product list.
+- Show/hide products on the storefront.
+- Assign local categories.
+- Mark featured products.
+- Manually sync products from eBay.
+- See the last sync time, success/failure status, and actionable errors.
 
-The exact categories can be adjusted later based on the merchant’s real products.
+These controls manage storefront presentation. Hiding, categorizing, or featuring a product must not modify its eBay listing.
 
-## 6. Core Pages
+Future possibilities: homepage banner management, product description overrides, category ordering, detailed sync-log viewer, and SEO editing.
 
-### 6.1 Home Page
+## 8. eBay integration
 
-Purpose: introduce the brand and guide users into shopping.
+Import relevant listing data: eBay item ID, title, price, currency, images, condition, availability, listing URL, and shipping information where available.
 
-Possible sections:
+Store selected imported data in the application's database and serve the storefront from that saved data. Do not require a live eBay API request for every page visit. Begin with manual synchronization; scheduled synchronization remains a future possibility.
 
-- Hero banner
-- Featured categories
-- New arrivals
-- Best sellers
-- Brand introduction
-- Promotion or seasonal banner
-- Footer
+Integration rules:
 
-### 6.2 Shop Page
+1. Separate eBay-sourced listing fields from local merchandising fields. Syncs preserve local category assignments, visibility, and featured selections.
+2. Failed or partial syncs must not accidentally erase the catalog or mark all products unavailable. Retain last successful data and record the failure.
+3. Confirmed ended or sold-out listings must not appear normally purchasable. Define precise display behavior and acceptable data age before implementing synchronization.
+4. Verify API access and suitability against the merchant's actual listings before selecting specific endpoints and finalizing the data model.
 
-Purpose: display all available products.
+## 9. Conceptual data model
 
-Features:
-
-- Product grid
-- Category filter
-- Search or basic sorting later
-- Product image, title, price, and short label
-- Link to product detail page
-
-### 6.3 Category Pages
-
-Purpose: organize products into clear shopping groups.
-
-Features:
-
-- Category title
-- Category description
-- Product grid filtered by category
-
-### 6.4 Product Detail Page
-
-Purpose: give customers enough information before sending them to eBay.
-
-Features:
-
-- Product images
-- Product title
-- Price
-- Condition
-- Description
-- Shipping/return note
-- “Buy on eBay” button
-- Related products
-
-### 6.5 About Page
-
-Purpose: explain the brand story and build trust.
-
-Possible content:
-
-- Who the merchant is
-- What types of products they sell
-- Why customers should trust them
-- eBay-backed purchase note
-
-### 6.6 Contact Page
-
-Purpose: give customers a way to reach the merchant.
-
-Possible content:
-
-- Contact form
-- Email
-- Business note
-- FAQ link
-
-### 6.7 Shipping and Returns Page
-
-Purpose: clarify that order handling is completed through eBay.
-
-Possible content:
-
-- Shipping is handled through eBay listing terms
-- Return policy follows the eBay listing
-- Customers should review each eBay listing before purchase
-
-## 7. Admin Area
-
-The admin area should eventually allow the merchant to manage what appears on the website.
-
-MVP admin features:
-
-- Admin login
-- Product list
-- Show/hide product on website
-- Assign local category
-- Mark featured products
-- Manual sync from eBay
-
-Later admin features:
-
-- Homepage banner management
-- Product description override
-- Category order control
-- Sync logs
-- SEO editing
-
-## 8. eBay Integration
-
-The project should use eBay APIs to connect product data.
-
-Possible eBay data to sync:
-
-- eBay item ID
-- Product title
-- Price
-- Currency
-- Product images
-- Condition
-- Availability
-- Listing URL
-- Shipping information if available
-
-Recommended MVP integration:
-
-- Pull seller listings from eBay
-- Save selected product data into local database
-- Display local database data on the website
-- Use eBay listing URL for the purchase button
-
-The website should not depend on live eBay API calls for every page load. It should sync periodically or manually, then display saved data.
-
-## 9. Data Model Skeleton
+These records describe required concepts, not a finalized database schema.
 
 ### Product
 
-- id
-- ebayItemId
-- title
-- slug
-- description
-- price
-- currency
-- images
-- condition
-- availability
-- ebayUrl
-- categoryId
-- isVisible
-- isFeatured
-- createdAt
-- updatedAt
-- lastSyncedAt
+Internal ID, eBay listing ID, title, slug, description, price, currency, images, condition, availability, purchase URL, local category, visibility, featured status, creation/update timestamps, and last successful sync time.
+
+Distinguish imported fields from local fields. Account for variants such as size and color if representative merchant listings require them.
 
 ### Category
 
-- id
-- name
-- slug
-- description
-- parentCategoryId
-- displayOrder
-- createdAt
-- updatedAt
+Name, slug, description, optional parent category, and display order.
 
-### SiteContent
+### SiteContent — FUTURE; OUTSIDE THE FIRST RELEASE
 
-- id
-- sectionKey
-- title
-- body
-- imageUrl
-- isActive
-- createdAt
-- updatedAt
+An optional future model for editable content sections, text, images, and active status. Initially maintain editorial copy, banners, and similar website content directly in the codebase, as with AWEC. Do not build a content-management system for the MVP. Product-management controls remain in scope.
 
 ### SyncLog
 
-- id
-- syncType
-- status
-- message
-- createdAt
+Sync type, status, message, and timestamps, with enough information to support first-release sync results and actionable errors. A detailed log-viewing interface remains future work.
 
 ### AdminUser
 
-- id
-- email
-- passwordHash
-- role
-- createdAt
-- updatedAt
+Admin identity and access information. Do not assume locally stored password hashes; choose the representation after selecting the authentication solution.
 
-## 10. Suggested Tech Stack
+## 10. Technical direction
 
-Recommended stack:
+| Area | Decision/status |
+|---|---|
+| Framework | Retain Next.js and App Router from the legacy implementation |
+| Language | Retain TypeScript |
+| Styling | Retain Tailwind CSS |
+| Database | PostgreSQL proposed |
+| Database toolkit | Prisma proposed |
+| Hosting | PROVISIONAL: Vercel is a temporary candidate; Firebase and other hosts remain open for evaluation |
+| Authentication | Admin-only authentication using a maintained solution; provider and access method not yet selected |
+| Integration | eBay APIs required; specific APIs depend on listing/access validation |
 
-- Framework: Next.js
-- Language: TypeScript
-- Styling: Tailwind CSS
-- Database: PostgreSQL
-- ORM: Prisma
-- Hosting: Vercel
-- Authentication: simple admin authentication first
-- API integration: eBay Developer APIs
+Confirm hosting against application runtime needs, operating requirements, and cost. Check package versions and compatibility when implementation begins.
 
-This stack is similar in spirit to the previous EVE website project and should be familiar enough to build efficiently.
+## 11. First-release MVP
 
-## 11. MVP Scope
+- Home, Shop, Category, Product Detail, About, Contact, and Shipping & Returns pages.
+- Real product database.
+- Admin login and product presentation controls described in Section 7.
+- Manual eBay import/sync with basic results and errors.
+- Working purchase links to corresponding eBay listings.
+- Mobile-friendly layouts.
+- Basic SEO: page titles, metadata, and crawlable product pages.
+- Production deployment.
 
-The first complete version should include:
+Functional completion means both the customer browsing-to-eBay journey and the merchant product-management workflow work with real listing data. Follow functional completion and verification with the substantial visual refinement phase, then complete release verification.
 
-- Static homepage
-- Shop page
-- Product detail page
-- Category pages
-- About page
-- Contact page
-- Shipping/Returns page
-- Local product database
-- Admin product visibility control
-- Manual eBay product sync
-- “Buy on eBay” redirect button
-- Mobile-friendly layout
-- Basic deployment
+## 12. Outside the first release
 
-## 12. Out of Scope for MVP
+- Native checkout and shopping cart.
+- Customer accounts and direct payment processing.
+- Product reviews and loyalty program.
+- Complex promotion engine.
+- Multi-seller marketplace.
+- Automated order fulfillment.
+- SiteContent editing system.
 
-Do not build these in the first version:
+Unapproved future ideas do not expand the MVP.
 
-- Native checkout
-- Cart system
-- Customer accounts
-- Direct payment processing
-- Product reviews
-- Loyalty program
-- Complex promotion engine
-- Multi-seller marketplace
-- Automated order fulfillment
+## 13. Future possibilities — uncommitted and unprioritized
 
-These can be added later if the project grows.
+- Newsletter signup.
+- Blog or buying guides.
+- Advanced SEO controls.
+- Product recommendations.
+- AI-generated product descriptions.
+- Scheduled eBay synchronization.
+- Multiple marketplace support.
+- Broader merchant dashboard.
+- Analytics dashboard.
+- Google Merchant Center integration.
+- Direct checkout.
+- SiteContent editing, including banner/content management.
+- Product description overrides, category ordering, and a detailed sync-log viewer.
 
-## 13. Future Expansion Ideas
+This list conveys possibilities only. It does not establish priority, authorize implementation, or require supporting infrastructure now. Each addition needs its own business justification and scope discussion. Revisit scheduled synchronization if manual syncing proves insufficient to keep prices and availability reasonably current; no priority is assigned now.
 
-Possible future features:
+## 14. Development philosophy and roles
 
-- Newsletter signup
-- Blog or buying guide pages
-- Advanced SEO controls
-- Product recommendation sections
-- AI-generated product descriptions
-- Automatic eBay sync schedule
-- Multiple marketplace support
-- Shopify-style admin dashboard
-- Analytics dashboard
-- Google Merchant Center integration
-- Direct checkout if the business later wants to move beyond eBay
+Develop steadily through small, reviewable checkpoints without an artificial calendar deadline. Prefer understandable, modular code and verified outcomes.
 
-## 14. Development Philosophy
+- Project owner: sets priorities, resolves business questions, approves direction, and controls handoffs.
+- Planning agent in this conversation: discusses decisions, composes initial documents, prepares bounded coding prompts, and reviews returned work against the assignment.
+- Coding agent in a separate conversation: inspects the repository, implements the supplied task, verifies its work, updates implementation records, and reports evidence and blockers.
 
-The project should be modular, calm, and checkpoint-driven.
+The owner can adjust prompts before sending them to the coding conversation and signals when work is ready for review. The planning agent reads the coding agent's TASK_REPORT.md directly. Routine implementation choices stay within the assigned scope; material product, service, or architectural changes return for discussion. The dedicated coding agent may use bounded codex-workers assignments and remains responsible for their review and the integrated result.
 
-It should not be rushed by a strict timeline. Each session should leave the project cleaner or more functional than before.
+Use BLUEPRINT.md for intent, AGENTS.md for concise agent instructions, DEV_PROCESS.md for the handoff/review/release workflow, CODEBASE_MAP.md for actual implementation, TASK_PLAN.md for the active assignment and acceptance, and TASK_REPORT.md for execution results. Archive completed plan/report pairs under docs/tasks/WEBY-NNN/. Legacy workflow documents are references, not automatically adopted rules for the renewed project.
 
-The most important early goal is to build a clean storefront shell first. eBay integration should come after the website structure is understandable and stable.
+## 15. Updated development sequence
 
-## 15. First Practical Steps
+1. Finish planning together and compose the renewed documentation. Distinguish confirmed requirements, provisional choices, and future possibilities.
+2. Give the coding agent a bounded legacy assessment: establish what works, what can be reused, and what needs attention.
+3. Validate eBay integration early using representative merchant listings and required data, before committing to the full database and synchronization implementation.
+4. Build the functional MVP in reviewable increments with clear outcomes, boundaries, acceptance criteria, and verification requirements.
+5. After functional completion and verification, perform the substantial visual refinement phase.
+6. Verify customer and merchant journeys, responsive behavior, accessibility, performance, and production readiness; deploy and verify the live release.
 
-Suggested first steps:
-
-1. Create the project repository.
-2. Add `BLUEPRINT.md`, `DEV_PROCESS.md`, and `DAILY_LOG.md`.
-3. Scaffold the Next.js project.
-4. Build the static homepage using mock products.
-5. Build the product grid and product detail page.
-6. Add database only after the static structure feels correct.
+The legacy scaffold already exists. Do not repeat initial repository/scaffold work without a specific reason. Its local reference checkout is `weby legacy/`, cloned from `orpdoji8/weby` at commit `ab43c19743ffdb2886a19e17d6697853084415a6`. The clone was inspected but not installed or runtime-tested during planning.

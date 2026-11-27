@@ -1,72 +1,48 @@
-# CODEBASE_MAP.md
+# Weby — Actual codebase map
 
-# eBay-Integrated Storefront Project — Codebase Map
+Verified 2026-11-27 for WEBY-001 r1. This describes implementation, not the future MVP in BLUEPRINT.md.
 
-Last updated: 2026-06-25
+## Runtime and routes
 
-## 1. Purpose
+Next.js 16.2.9 App Router, React/React DOM 19.2.4, TypeScript 5.9.3, Tailwind 4.3.0, ESLint 9.39.4, from the preserved pnpm lockfile. Runtime/package-manager commands are in AGENTS.md and README.md.
 
-This file records the current project file structure and the purpose of each important folder or file.
+`src/app/layout.tsx` composes Header, route content in `<main>`, and Footer; it defines shared title/description metadata. All application components are server components; no `use client` boundary, API route, middleware/proxy, server action, persistence, or provider integration exists.
 
-It should reflect the real codebase, not future plans.
+| Route / file under `src/app/` | Actual behavior |
+|---|---|
+| `/` — `page.tsx` | Static hero/links; filters fixtures by `isFeatured` and displays three cards |
+| `/shop` — `shop/page.tsx` | All four fixtures; no filtering/search/sorting |
+| `/products/[slug]` — `products/[slug]/page.tsx` | Awaits params, finds fixture by slug, calls `notFound()` when absent; `generateStaticParams` prerenders four slugs; text image placeholder and disabled purchase button |
+| `/about` — `about/page.tsx` | Static intended-flow copy; described purchase links are not implemented |
+| `/contact` — `contact/page.tsx` | Static copy and `support@example.com`; no form/submission |
+| `/shipping-returns` — `shipping-returns/page.tsx` | Reminder to review terms on eBay; no listing connection |
+| Framework not-found | Unknown product slug returns HTTP 404 and default not-found content in shared layout |
 
-## 2. Codebase Structure
+## Modules and data flow
 
-```txt
-weby/
-├── AGENTS.md                            # Codex project instructions and MVP boundaries
-├── BLUEPRINT.md                         # Product vision, MVP scope, and long-term direction
-├── CODEBASE_MAP.md                      # Current codebase structure and file purpose
-├── DAILY_LOG.md                         # Dated session history and checkpoints
-├── DEV_PROCESS.md                       # Development workflow and project rules
-├── eslint.config.mjs                    # ESLint configuration
-├── next.config.ts                       # Next.js configuration
-├── package.json                         # Scripts, dependencies, and project metadata
-├── pnpm-lock.yaml                       # Locked dependency versions
-├── pnpm-workspace.yaml                  # pnpm workspace configuration
-├── postcss.config.mjs                   # PostCSS/Tailwind processing configuration
-├── public/                              # Static public assets served from the site root
-│   ├── file.svg                         # Default static icon asset
-│   ├── globe.svg                        # Default static icon asset
-│   ├── next.svg                         # Default Next.js logo asset
-│   ├── vercel.svg                       # Default Vercel logo asset
-│   └── window.svg                       # Default static icon asset
-├── README.md                            # Default project readme
-├── src/                                 # Main application source code
-│   ├── app/                             # Next.js App Router routes and app-level files
-│   │   ├── about/                       # About page route
-│   │   │   └── page.tsx                 # About page
-│   │   ├── contact/                     # Contact page route
-│   │   │   └── page.tsx                 # Contact page
-│   │   ├── products/                    # Product detail routes
-│   │   │   └── [slug]/                  # Dynamic mock product route by slug
-│   │   │       └── page.tsx             # Static product detail page from mock data
-│   │   ├── shop/                        # Shop page route
-│   │   │   └── page.tsx                 # Static mock product grid page
-│   │   ├── shipping-returns/            # Shipping and returns page route
-│   │   │   └── page.tsx                 # Shipping and returns page
-│   │   ├── favicon.ico                  # Site favicon
-│   │   ├── globals.css                  # Global styles and Tailwind CSS
-│   │   ├── layout.tsx                   # Root layout shared by all routes
-│   │   └── page.tsx                     # Homepage route
-│   ├── components/                      # Reusable UI components
-│   │   ├── layout/                      # Layout-related components
-│   │   │   ├── Footer.tsx               # Site footer component
-│   │   │   └── Header.tsx               # Site header/navigation component
-│   │   └── product/                     # Product-related components
-│   │       ├── ProductCard.tsx          # Mock product card with detail-page link
-│   │       └── ProductGrid.tsx          # Product grid component for product lists
-│   ├── data/                            # Local MVP data
-│   │   └── mock-products.ts             # Mock product data with slugs
-│   ├── lib/                             # Shared helper functions and utilities
-│   │   └── utils.ts                     # Price formatting and shared utilities
-│   └── types/                           # Shared TypeScript types
-│       └── product.ts                   # Product type used by mock data and UI
-└── tsconfig.json                        # TypeScript configuration
-```
+| Boundary | Responsibility / public inputs | Dependencies and replacement considerations |
+|---|---|---|
+| `src/types/product.ts` | `Product`: id, title, slug, price, currency, category, condition, shortDescription, isFeatured | Shared by fixtures and presentation. No images, purchase URL, availability, local visibility, sync timestamps, or provider types. Inspect all consumers when changing it. |
+| `src/data/mock-products.ts` | Typed `mockProducts` export: four USD fixtures | Home, Shop, and detail import it directly. Replacing fixtures affects these three entry points; no data-access boundary yet. No import-time I/O. |
+| `src/components/product/ProductGrid.tsx` | `ProductGrid({ products: Product[] })`; 1/2/3-column responsive grid | ProductCard and Product type; no business rules or external calls. |
+| `src/components/product/ProductCard.tsx` | `ProductCard({ product: Product })`; placeholder, fields, formatted price, detail link | Product type, formatPrice, Next Link. Removing article hover transforms/shadows preserves content/link; reduced-motion handling is absent. |
+| `src/lib/utils.ts` | `formatPrice(price, currency): string` via Intl.NumberFormat | Cards and details; only price formatting, no hidden state. |
+| `src/components/layout/Header.tsx` | Brand/Home/Shop/About/Contact links | Next Link; stacked mobile header, horizontal from `sm`; no menu state/auth. |
+| `src/components/layout/Footer.tsx` | Copyright and Shipping & Returns / Contact links | Next Link; static content. |
+| `src/app/globals.css` | Tailwind, colors and fonts | Light baseline regardless of OS theme keeps dark text legible. Legacy source excluded. Geist variable aliases lack a font loader; body uses Arial/Helvetica. |
 
-## 3. Update Rule
+Flow: fixtures → Home featured filter / Shop array → ProductGrid → ProductCard → `/products/{slug}` → fixture lookup → formatted details. Details share the fixture export, not card internals. No live customer-to-eBay purchase path exists.
 
-Update this file whenever important files, folders, routes, components, data files, API files, or database files are added, removed, renamed, or meaningfully changed.
+## Configuration and assets
 
-The map should stay short, factual, and based only on the current codebase.
+- `package.json`, `.node-version`: versions/scripts; `typecheck` generates route types before explicit TypeScript checks.
+- `pnpm-lock.yaml`: resolved dependencies, unchanged. `pnpm-workspace.yaml`: inherited sharp/unrs-resolver build-script restrictions, unchanged; no new workspace app or services.
+- `next.config.ts`: empty configuration. `tsconfig.json`: strict types, `@/*` → `src/*`, broad includes with explicit legacy exclusion. `eslint.config.mjs`: Next presets, generated/legacy ignores. `.gitignore`: dependencies, generated output, environment files, root reference checkout.
+- `postcss.config.mjs`: Tailwind plugin. `public/*.svg` and app favicon: inherited scaffold assets, not product photography.
+- Root approved documents govern renewed work; DAILY_LOG.md is labelled historical. `weby legacy/` is an untouched independent reference at `ab43c19743ffdb2886a19e17d6697853084415a6`, never an active module.
+
+## Gaps and recommended next assignment
+
+No category routes, real catalog, eBay boundary, synchronization, external-data validation, database, admin, authorization, or real merchant contact/policy content. Metadata is shared rather than product-specific. Existing marketing copy overstates integration and needs reconciliation before release. No automated tests or catalog empty/error/loading states. Card motion lacks reduced-motion treatment. These findings do not authorize follow-on implementation.
+
+Recommend a bounded eBay API/listing validation task using representative merchant listings: required fields, variants, URLs, availability/ended behavior, and acceptable data age, before choosing persistence/sync contracts. Keep credentials server-only and imported fields separate from local merchandising. Planning must scope that task; no external service was configured here.

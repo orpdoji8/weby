@@ -10,7 +10,7 @@ const navItems = [
 export function Header() {
   return (
     <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
         <Link href="/" className="text-xl font-bold tracking-tight text-gray-900">
           Weby Storefront
         </Link>
