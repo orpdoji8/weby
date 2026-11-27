@@ -1,7 +1,7 @@
 # WEBY-001 — Execution report
 
 Assignment revision: r1
-Status: In progress
+Status: Ready for review
 
 ## Execution round 1 — 2026-11-27
 
@@ -89,3 +89,14 @@ Starting revision: `ab43c19743ffdb2886a19e17d6697853084415a6`. Implementation ch
 ### Next action
 
 Finish staged diff/hygiene review, publish task checkpoint, record its hash/push outcome, then publish report-only follow-up. Owner signals planning to review the on-disk report and decide acceptance. Recommended next bounded assignment: validate eBay access and representative listing data, variants, availability/ended behavior and acceptable age before persistence/sync design; do not begin it under WEBY-001.
+
+## Publication checkpoint — 2026-11-27
+
+Assignment revision: r1. This supplements the initial round above; pending Git statements in that round describe its pre-commit state.
+
+- Implementation/setup commit: `6b44c2321e62f3170fdf88ce08f3363fbb04f8c0` — `WEBY-001: Establish active checkout and verify baseline`.
+- `git push origin main` succeeded as a normal fast-forward from `ab43c19` to `6b44c23`. `git ls-remote origin refs/heads/main` independently matched the full checkpoint hash. No force-push, rewritten history, or deployment.
+- Final staged diff reviewed: exactly 15 task-related files; `git diff --cached --check` passed. Lockfile and workspace build policies unchanged; no nested repository/gitlink/dependency/generated/secret files staged. Working tree clean after checkpoint.
+- Additional document verification: all local Markdown links in the seven active documents resolve. Replacing only AGENTS.md's new operational bullets with its original status sentence reproduces its original SHA-256 exactly, confirming no other approved instruction changed. BLUEPRINT.md, DEV_PROCESS.md, TASK_PLAN.md hashes remain unchanged; historical log diff contains only the notice. Legacy HEAD remains `ab43c19743ffdb2886a19e17d6697853084415a6` with empty porcelain status.
+- AC-1 through AC-6 remain Met. AC-7 checkpoint push is verified; this report-only follow-up is published next, with its commit and final remote-match/clean-tree result identified in the conversational handoff per DEV_PROCESS.md. No recursive report commit is needed.
+- No required baseline check is failing or unrun. No blockers. Status is Ready for review, not Accepted. Next action: owner signals planning to review this report and the actual checkpoint; owner decides acceptance. The recommended eBay validation assignment remains unstarted.
