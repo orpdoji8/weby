@@ -2,7 +2,7 @@
 
 Status: Product direction approved through section-by-section review on 2026-11-26.
 
-This document defines agreed product direction. It does not imply that planned features are implemented. CODEBASE_MAP.md will describe actual implementation; TASK_PLAN.md will describe the active assignment and review; TASK_REPORT.md will contain the coding agent's execution evidence. Those companion documents have not yet been composed for the renewed project. The approved workflow is recorded in DEV_PROCESS.md.
+This document defines agreed product direction. It does not imply that planned features are implemented. CODEBASE_MAP.md describes actual implementation; TASK_PLAN.md records the active assignment and review; TASK_REPORT.md contains the coding agent's execution evidence. The approved workflow is recorded in DEV_PROCESS.md.
 
 ## 1. Project concept
 

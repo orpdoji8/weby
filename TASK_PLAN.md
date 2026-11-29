@@ -2,7 +2,7 @@
 
 Assignment revision: r1
 Created: 2026-11-27 (America/Los_Angeles)
-Status: Ready
+Status: Ready for review
 Working folder: `C:\Users\wy829\OneDrive\Desktop\WebsiteY`
 Repository: `https://github.com/orpdoji8/weby.git`
 Target branch: `main` (verify against the remote before setup)
@@ -91,7 +91,19 @@ This is repository setup and baseline assessment, not feature development or red
 
 ## Review rounds
 
-Pending execution. The planning agent will review TASK_REPORT.md and actual changes when the owner signals readiness.
+### Planning review — 2026-11-28
+
+Reviewed assignment r1, TASK_REPORT.md, CODEBASE_MAP.md, README.md, approved workflow/blueprint, and the implementation diff from the legacy baseline through `475d0b47267774a0d334e818b2cf09aff3f85f68`.
+
+- Recommendation: accept WEBY-001 r1. No blocking findings identified in the reviewed changes.
+- Independently verified: WebsiteY is the root checkout on main; the original history is retained; the remote main hash matches the report-only follow-up `475d0b4`; working tree was clean before this review. The legacy checkout remains clean at `ab43c19`, is ignored, and has no tracked root entries. Lockfile and workspace policy are unchanged. Blueprint, process, and assignment hashes matched the reported preservation hashes before these planning edits.
+- Independently reran `pnpm lint` and `pnpm typecheck`: both passed. `git diff --check` passed. Observed Node 24.14.1 and pnpm 11.25.0 match setup documentation. Reviewed the complete application/configuration delta and current source structure against the codebase map.
+- Source changes are limited to setup isolation, runtime/package-manager metadata, the type-check script, mobile header stacking, and removal of the unreadable inherited dark-background override. These fit the authorized baseline corrections.
+- Production build, dependency-install, browser route/responsive/keyboard, and runtime-preview results are supported by the coding agent's detailed execution report; this planning review did not independently repeat them. No new code changes or unresolved findings warranted repeating the full baseline suite.
+- AC-1, AC-2, and AC-7 are independently corroborated; AC-3 and AC-6 documentation is consistent with inspected setup/source; AC-4 has independently passing lint/type checks plus reported install/build evidence; AC-5 relies on reported browser evidence and supporting source inspection.
+- Corrected the blueprint's stale introductory claim that companion documents had not yet been composed. No product requirements changed. Earlier pending publication statements in TASK_REPORT.md are historical and explicitly superseded by its publication checkpoint; the follow-up push was independently confirmed here.
+- Existing mock content, disabled purchase flow, marketing copy that describes intended integration, missing reduced-motion treatment, and other recorded gaps remain future work, not newly introduced regressions or claims of release readiness.
+- Owner acceptance remains pending. Do not archive or start another implementation assignment until the owner decides the next step.
 
 ## Owner acceptance
 
