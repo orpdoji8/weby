@@ -61,3 +61,12 @@ Starting planning commit: `107b095106eacb3f62ec745e8347832eabf9d4eb`. This initi
 ### Next action
 
 Publish sanitized research/checkpoint and report follow-up. Owner completes prerequisites and provides non-secret status/configuration location; resume WEBY-002 r1 and append actual bounded read evidence. Do not begin production adapter/database/sync/admin/storefront work. Planning reviews API/freshness proposals; owner retains acceptance authority. If production access remains unavailable, preserve this useful blocked checkpoint without lowering AC-3/AC-4.
+
+## Publication checkpoint — 2026-11-28
+
+- Research/report checkpoint: `9f783fc7d2704475b85bbe1f3ada71d939d69198` — `WEBY-002: Research eBay access and document validation blocker`.
+- `git push origin main` succeeded, normal fast-forward from `107b095` to `9f783fc`. Independent `git ls-remote origin refs/heads/main` matched the full checkpoint hash. Working tree was clean afterward.
+- Reviewed/staged exactly the two requested Markdown files. Local document links, matching WEBY-002 r1 identifiers, credential-pattern/URL-parameter checks and `git diff --cached --check` passed. Manual review confirmed no raw response/header, private seller/customer/order content or credential values. Public listing evidence is deliberately minimal. No application or lockfile/configuration changes; original planning documents and archived task records unchanged.
+- Legacy reference remains clean at `ab43c19743ffdb2886a19e17d6697853084415a6`. No script retained, so CODEBASE_MAP.md and operational commands did not need changes. App rebuild was unnecessary for these Markdown-only artifacts.
+- AC-7 research checkpoint push is verified; this report-only follow-up is published next and its commit/push/remote-match result is identified in the final handoff, without recursively recording its own hash here.
+- Status remains **Blocked**: no developer account and no production API sample read. AC-3 remains Unmet; AC-4 remains Unverified. All independent work is saved for resumption; no acceptance or completed live validation is claimed.
