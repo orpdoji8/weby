@@ -37,13 +37,14 @@ Run from the working directory above:
 
 Visit [development](http://127.0.0.1:3001) or [production preview](http://127.0.0.1:3000) while its server runs. Stop with Ctrl+C. Stop development before building/starting production: both modes write `.next/`. These are local commands, not deployment instructions.
 
-No automated test script/framework exists. Manual checks covered every existing route, product/back links, unknown-slug 404, keyboard activation/focus, desktop 1440×900, and mobile 390×844 / 320×740. See [TASK_REPORT.md](TASK_REPORT.md) for evidence and limits.
+No automated test script/framework exists. Manual checks covered every existing route, product/back links, unknown-slug 404, keyboard activation/focus, desktop 1440×900, and mobile 390×844 / 320×740. See the [accepted WEBY-001 report](docs/tasks/WEBY-001/TASK_REPORT.md) for evidence and limits.
 
 ## Project records
 
 - [BLUEPRINT.md](BLUEPRINT.md): approved direction; planned features are not current capabilities.
 - [AGENTS.md](AGENTS.md) and [DEV_PROCESS.md](DEV_PROCESS.md): operating instructions and workflow.
-- [TASK_PLAN.md](TASK_PLAN.md) / [TASK_REPORT.md](TASK_REPORT.md): assignment and execution; owner acceptance pending.
+- [TASK_PLAN.md](TASK_PLAN.md): current WEBY-002 assignment; the coding agent creates its root TASK_REPORT.md when execution begins.
+- [WEBY-001 plan](docs/tasks/WEBY-001/TASK_PLAN.md) and [report](docs/tasks/WEBY-001/TASK_REPORT.md): accepted baseline, 2026-11-28.
 - [CODEBASE_MAP.md](CODEBASE_MAP.md): actual modules, data flow, and gaps.
 - [DAILY_LOG.md](DAILY_LOG.md): retained historical evidence, not current setup instructions.
 
