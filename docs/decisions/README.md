@@ -8,6 +8,7 @@ These records preserve the reasoning behind choices that affect future tasks. Se
 | [D002](002-owner-handoffs.md) | The owner controls handoffs between planning and coding | Accepted |
 | [D003](003-visual-refinement.md) | Reserve a dedicated visual refinement phase after functional verification | Accepted |
 | [D004](004-products-and-variants.md) | Map each eBay listing to one Weby product with one or more variants for the MVP | Accepted |
+| [D005](005-product-attributes.md) | Support dynamic attributes across merchandise categories and defer the dictionary | Accepted |
 
 ## Recording a decision
 
