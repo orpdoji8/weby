@@ -92,9 +92,11 @@ These records describe required concepts, not a finalized database schema.
 
 ### Product
 
-Internal ID, eBay listing ID, title, slug, description, price, currency, images, condition, availability, purchase URL, local category, visibility, featured status, creation/update timestamps, and last successful sync time.
+For the MVP, each imported eBay listing maps to exactly one Weby product and each imported product points back to that listing alone. Keep the Weby ID separate from the eBay listing ID. Product information includes title, slug, description, images, condition, listing status, purchase URL, local category, visibility, featured status, creation/update timestamps and last successful sync time. Distinguish imported fields from local fields.
 
-Distinguish imported fields from local fields. Account for variants such as size and color if representative merchant listings require them.
+### Variant
+
+Each complete product has one or more variants. A variant has its own Weby ID, any confirmed external identifiers, selected options, price, currency and inventory information. A product without selectable options has one implicit variant and shows no selector. Represent only confirmed configurations. A sold-out variant can still exist. See [D004](docs/decisions/004-products-and-variants.md) for the rationale and import boundaries.
 
 ### Category
 

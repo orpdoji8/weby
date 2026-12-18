@@ -19,7 +19,9 @@ The owner confirmed the US store, manual Seller Hub workflow and three sample li
 
 ## While access is pending
 
-**Candidate for WEBY-003, awaiting owner direction.** Separate fixture retrieval from Home, Shop and product details while keeping the current pages working offline. This would let us test catalog behavior without assuming which fields eBay will return. No assignment has been issued.
+**WEBY-003 is in planning. No coding assignment has been issued.** The proposed offline catalog work would separate fixture retrieval from Home, Shop and product details.
+
+The owner accepted [catalog decision 1 of 7](docs/decisions/004-products-and-variants.md). Next, discuss which attributes describe the product and which distinguish variants. Pricing and availability, galleries, information ownership, sync freshness and purchase redirection remain open.
 
 ## Planning references
 

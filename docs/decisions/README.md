@@ -7,6 +7,7 @@ These records preserve the reasoning behind choices that affect future tasks. Se
 | [D001](001-ebay-purchases.md) | Customers complete purchases on eBay | Accepted |
 | [D002](002-owner-handoffs.md) | The owner controls handoffs between planning and coding | Accepted |
 | [D003](003-visual-refinement.md) | Reserve a dedicated visual refinement phase after functional verification | Accepted |
+| [D004](004-products-and-variants.md) | Map each eBay listing to one Weby product with one or more variants for the MVP | Accepted |
 
 ## Recording a decision
 
