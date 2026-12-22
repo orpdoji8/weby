@@ -9,6 +9,7 @@ These records preserve the reasoning behind choices that affect future tasks. Se
 | [D003](003-visual-refinement.md) | Reserve a dedicated visual refinement phase after functional verification | Accepted |
 | [D004](004-products-and-variants.md) | Map each eBay listing to one Weby product with one or more variants for the MVP | Accepted |
 | [D005](005-product-attributes.md) | Support dynamic attributes across merchandise categories and defer the dictionary | Accepted |
+| [D006](006-pricing-and-availability.md) | Show reliable variant prices and let customers hide sold-out products | Accepted |
 
 ## Recording a decision
 

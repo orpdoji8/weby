@@ -1,6 +1,6 @@
 # Weby — Project state
 
-Updated 2026-12-17 by the planning agent.
+Updated 2026-12-22 by the planning agent.
 
 **WEBY-002 r1 is blocked on eBay developer access.** No other coding assignment is active. The storefront runs on four mock products with placeholder images and disabled purchase buttons. Live listings, synchronization and deployment remain unverified.
 
@@ -21,9 +21,9 @@ The owner confirmed the US store, manual Seller Hub workflow and three sample li
 
 **WEBY-003 is in planning. No coding assignment has been issued.** The proposed offline catalog work would separate fixture retrieval from Home, Shop and product details.
 
-The owner accepted 2 of 7 catalog decisions covering [products and variants](docs/decisions/004-products-and-variants.md) and [dynamic attributes](docs/decisions/005-product-attributes.md). Revisit the need for an attribute dictionary after WEBY-002 provides real API evidence.
+The owner accepted 3 of 7 catalog decisions covering [products and variants](docs/decisions/004-products-and-variants.md), [dynamic attributes](docs/decisions/005-product-attributes.md) and [pricing and availability](docs/decisions/006-pricing-and-availability.md). Revisit the need for an attribute dictionary after WEBY-002 provides real API evidence.
 
-**Next discussion — Decision 3, pricing and availability.** Galleries, information ownership, sync freshness and purchase redirection follow.
+**Next discussion — Decision 4, image ownership and galleries.** External and local information ownership, sync freshness and purchase redirection follow.
 
 ## Planning references
 

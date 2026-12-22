@@ -48,7 +48,7 @@ Illustrative categories: Men, Women, Bags, Accessories, Shoes, Clearance. Final 
 | Page | Proposed content and behavior |
 |---|---|
 | Home | Hero, featured categories, new arrivals, best sellers, brand introduction, promotional or seasonal banner |
-| Shop | Product grid, category filter, images, titles, prices, short labels, links to product details; search or basic sorting later |
+| Shop | Product grid, category filter, images, titles, prices, short labels, links to product details and a “Hide sold-out products” option. Search and customer-selected sorting can follow later. |
 | Category | Category title, description, and filtered product grid |
 | Product detail | Images, title, price, condition, description, shipping/return note, Buy on eBay, related products |
 | About | Merchant background, product focus, accurate reasons to trust the business, explanation of purchasing through eBay |
@@ -104,6 +104,12 @@ Keep core fields explicitly typed. Support any merchandise category through dyna
 
 Preserve source names, values and units subject to applicable data policies. Normalize only through explicit, verified mappings. The MVP needs no attribute dictionary. Reconsider one after validating real eBay responses against the documentation. See [D005](docs/decisions/005-product-attributes.md).
 
+### Pricing and availability
+
+Calculate prices from available variants on demand. Cards show one price or “From” the lowest price. Details show the matching price or range as customers select options. Suppress unreliable numeric summaries when eligible prices are missing, invalid or in different currencies.
+
+Show general availability. Disable sold-out variants and distinguish them from combinations that do not exist. Shop and category pages show fully sold-out products last by default and let customers hide them. Exclude these products from featured placements and new arrivals while preserving merchant preferences for restocking. See [D006](docs/decisions/006-pricing-and-availability.md) for the complete rules.
+
 ### Category
 
 Name, slug, description, optional parent category, and display order.
@@ -153,7 +159,7 @@ Functional completion means both the customer browsing-to-eBay journey and the m
 - Native checkout and shopping cart.
 - Customer accounts and direct payment processing.
 - Product reviews and loyalty program.
-- Complex promotion engine.
+- Promotional pricing, including discounts, comparison prices and coupon calculations.
 - Multi-seller marketplace.
 - Automated order fulfillment.
 - SiteContent editing system.
