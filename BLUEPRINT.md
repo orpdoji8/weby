@@ -110,6 +110,12 @@ Calculate prices from available variants on demand. Cards show one price or “F
 
 Show general availability. Disable sold-out variants and distinguish them from combinations that do not exist. Shop and category pages show fully sold-out products last by default and let customers hide them. Exclude these products from featured placements and new arrivals while preserving merchant preferences for restocking. See [D006](docs/decisions/006-pricing-and-availability.md) for the complete rules.
 
+### Product photography
+
+Use eBay listing photos for the MVP. Provide a basic accessible gallery with a primary image and selectable thumbnails. When a selected attribute value has a confirmed image group, prioritize those photos and include confirmed shared images. Keep otherwise eligible products discoverable with a neutral placeholder when no usable photo exists.
+
+Defer enlargement, swipe gestures, zoom and advanced transitions to visual refinement. A merchant-managed gallery remains a future possibility. See [D007](docs/decisions/007-product-imagery.md) for selection and fallback behavior. Image delivery and storage remain open.
+
 ### Category
 
 Name, slug, description, optional parent category, and display order.
