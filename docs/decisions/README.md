@@ -10,7 +10,7 @@ These records preserve the reasoning behind choices that affect future tasks. Se
 | [D004](004-products-and-variants.md) | Map each eBay listing to one Weby product with one or more variants for the MVP | Accepted |
 | [D005](005-product-attributes.md) | Support dynamic attributes across merchandise categories and defer the dictionary | Accepted |
 | [D006](006-pricing-and-availability.md) | Show reliable variant prices and let customers hide sold-out products | Accepted |
-| [D007](007-product-imagery.md) | Use eBay photography, attribute-based galleries and placeholders | MVP experience accepted · Delivery open |
+| [D007](007-product-imagery.md) | Use eBay photography, attribute-based galleries and placeholders | Accepted |
 
 ## Recording a decision
 

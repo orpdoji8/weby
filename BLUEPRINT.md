@@ -104,6 +104,8 @@ Keep core fields explicitly typed. Support any merchandise category through dyna
 
 Preserve source names, values and units subject to applicable data policies. Normalize only through explicit, verified mappings. The MVP needs no attribute dictionary. Reconsider one after validating real eBay responses against the documentation. See [D005](docs/decisions/005-product-attributes.md).
 
+Pricing, availability, gallery selection and purchase redirection all use the same customer option selections.
+
 ### Pricing and availability
 
 Calculate prices from available variants on demand. Cards show one price or “From” the lowest price. Details show the matching price or range as customers select options. Suppress unreliable numeric summaries when eligible prices are missing, invalid or in different currencies.
@@ -114,7 +116,9 @@ Show general availability. Disable sold-out variants and distinguish them from c
 
 Use eBay listing photos for the MVP. Provide a basic accessible gallery with a primary image and selectable thumbnails. When a selected attribute value has a confirmed image group, prioritize those photos and include confirmed shared images. Keep otherwise eligible products discoverable with a neutral placeholder when no usable photo exists.
 
-Defer enlargement, swipe gestures, zoom and advanced transitions to visual refinement. A merchant-managed gallery remains a future possibility. See [D007](docs/decisions/007-product-imagery.md) for selection and fallback behavior. Image delivery and storage remain open.
+Use local fixtures offline. Prefer direct eBay image references in production once validated for public display, freshness and removal. Defer Weby-managed copies and optimization infrastructure. Keep selection and fallback rules independently testable. Stop after exhausting suitable images without changing commercial information.
+
+Defer enlargement, swipe gestures, zoom and advanced transitions to visual refinement. A merchant-managed gallery remains a future possibility. See [D007](docs/decisions/007-product-imagery.md) for technical decisions and sequencing.
 
 ### Category
 

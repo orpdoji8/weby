@@ -1,6 +1,6 @@
 # Weby — Project state
 
-Updated 2026-12-23 by the planning agent.
+Updated 2026-12-24 by the planning agent.
 
 **WEBY-002 r1 is blocked on eBay developer access.** No other coding assignment is active. The storefront runs on four mock products with placeholder images and disabled purchase buttons. Live listings, synchronization and deployment remain unverified.
 
@@ -21,11 +21,11 @@ The owner confirmed the US store, manual Seller Hub workflow and three sample li
 
 **WEBY-003 is in planning. No coding assignment has been issued.** The proposed offline catalog work would separate fixture retrieval from Home, Shop and product details.
 
-The owner accepted 3 of 7 catalog decisions covering [products and variants](docs/decisions/004-products-and-variants.md), [dynamic attributes](docs/decisions/005-product-attributes.md) and [pricing and availability](docs/decisions/006-pricing-and-availability.md). Revisit the need for an attribute dictionary after WEBY-002 provides real API evidence.
+The owner accepted 4 of 7 catalog decisions covering [products and variants](docs/decisions/004-products-and-variants.md), [dynamic attributes](docs/decisions/005-product-attributes.md), [pricing and availability](docs/decisions/006-pricing-and-availability.md) and [product imagery](docs/decisions/007-product-imagery.md).
 
-**Decision 4 — Image ownership and galleries.** The owner settled the [MVP gallery experience](docs/decisions/007-product-imagery.md). Technical review remains open. Compare direct image references, optimization and storage against eBay usage terms, actual image metadata, hosting portability and cost. Keep documented capabilities separate from behavior that still needs WEBY-002 validation.
+Plan local image fixtures and selection tests for WEBY-003. Schedule interactive gallery work separately. Use WEBY-002 evidence to assess direct image delivery and revisit the need for an attribute dictionary.
 
-Decision 5 covers external and local information ownership. Sync freshness and purchase redirection follow.
+**Next discussion — Decision 5, external and local information ownership.** Sync freshness and purchase redirection follow.
 
 ## Planning references
 
