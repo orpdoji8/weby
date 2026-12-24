@@ -77,7 +77,9 @@ Future options include homepage banner management, local product titles and desc
 
 Import relevant listing data: eBay item ID, title, price, currency, images, condition, availability, listing URL, and shipping information where available.
 
-Store selected imported data in the application's database and serve the storefront from that saved data. Do not require a live eBay API request for every page visit. Begin with manual synchronization; scheduled synchronization remains a future possibility.
+Serve the storefront from saved catalog data. Use one update process for scheduled and manual checks. Avoid overlapping runs.
+
+The update interval remains provisional pending WEBY-002 testing. See [D009](docs/decisions/009-catalog-updates.md).
 
 Integration rules:
 
@@ -168,7 +170,7 @@ Confirm hosting against application runtime needs, operating requirements, and c
 - Home, Shop, Category, Product Detail, About, Contact, and Shipping & Returns pages.
 - Real product database.
 - Admin login and product presentation controls described in Section 7.
-- Manual eBay import/sync with basic results and errors.
+- Scheduled and manual eBay updates with basic results and errors. Confirm timing through WEBY-002 evidence.
 - Working purchase links to corresponding eBay listings.
 - Mobile-friendly layouts.
 - Basic SEO: page titles, metadata, and crawlable product pages.
@@ -195,7 +197,6 @@ Unapproved future ideas do not expand the MVP.
 - Advanced SEO controls.
 - Product recommendations.
 - AI-generated product descriptions.
-- Scheduled eBay synchronization.
 - Multiple marketplace support.
 - Broader merchant dashboard.
 - Analytics dashboard.
@@ -204,7 +205,7 @@ Unapproved future ideas do not expand the MVP.
 - SiteContent editing, including banner/content management.
 - Local product titles and descriptions, category ordering, and a detailed sync-log viewer.
 
-This list conveys possibilities only. It does not establish priority, authorize implementation, or require supporting infrastructure now. Each addition needs its own business justification and scope discussion. Revisit scheduled synchronization if manual syncing proves insufficient to keep prices and availability reasonably current; no priority is assigned now.
+These ideas have no assigned priority. Discuss their value and scope before approving implementation or supporting infrastructure.
 
 ## 14. Development philosophy and roles
 

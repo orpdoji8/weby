@@ -15,7 +15,7 @@ The owner confirmed the US store, manual Seller Hub workflow and three sample li
 
 1. **Owner** — Resolve developer registration, confirm production activation and applicable compliance requirements, then authorize seller read access. Keep credentials outside chat and Git. Share only readiness and the configuration location.
 2. **Coding agent, after owner handoff** — Resume WEBY-002 r1. Perform a bounded authorized production read for at least one confirmed listing (AC-3), verify field and variant mapping (AC-4), and append evidence and remaining gaps to the report.
-3. **Planning agent** — Review that evidence before recommending an API or committing to a database and sync design. Resolve how manual sync can keep displayed prices and availability current, including what visitors see when data expires. The proposed four-hour refresh target remains open.
+3. **Planning agent** — Review that evidence before choosing an API or database design. Use the results to revisit [Decision 6](docs/decisions/009-catalog-updates.md).
 
 ## While access is pending
 
@@ -27,7 +27,11 @@ The latest decision covers [who controls product information](docs/decisions/008
 
 Plan local image fixtures and selection tests for WEBY-003. Schedule interactive gallery work separately. Use WEBY-002 evidence to assess direct image delivery and revisit the need for an attribute dictionary.
 
-**Next discussion — Decision 6, keeping listings current.** Decision 7 covers purchase links.
+**Decision 6 is provisional pending WEBY-002 testing.** The owner reports fewer than 100 active listings. Use two hours as the working target for one shared catalog update.
+
+At 12 updates daily, one detail request per listing would mean fewer than 1,200 scheduled detail requests. Discovery, retries and manual updates add work.
+
+Planning is paused while the owner gathers access information. Resume with WEBY-002. Decision 7 on purchase links remains open.
 
 ## Planning references
 
