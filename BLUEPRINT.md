@@ -23,6 +23,10 @@ The website complements the merchant's eBay business. eBay integration is a clie
 
 Home → product/category browsing → product detail → Buy on eBay → purchase on eBay.
 
+Require all necessary options before purchase. Clearly indicate that customer clicks open eBay in a new tab. Use only validated links to the correct listing.
+
+Use a variant link only when tested. Otherwise, tell customers to confirm their choices on eBay. See [D010](docs/decisions/010-purchase-links.md) for button rules.
+
 The first release does not process payments directly.
 
 ## 4. Target users

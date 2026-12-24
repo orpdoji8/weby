@@ -21,9 +21,7 @@ The owner confirmed the US store, manual Seller Hub workflow and three sample li
 
 **WEBY-003 is in planning. No coding assignment has been issued.** The proposed offline catalog work would separate fixture retrieval from Home, Shop and product details.
 
-The owner accepted 5 of 7 catalog decisions. See the [decision log](docs/decisions/README.md) for D004–D008.
-
-The latest decision covers [who controls product information](docs/decisions/008-information-ownership.md). Eligible new listings publish automatically. Weby preserves merchant choices during updates.
+All seven catalog discussions are complete. Decisions 1–5 and 7 are accepted. Decision 6 remains provisional. See the [decision log](docs/decisions/README.md).
 
 Plan local image fixtures and selection tests for WEBY-003. Schedule interactive gallery work separately. Use WEBY-002 evidence to assess direct image delivery and revisit the need for an attribute dictionary.
 
@@ -31,7 +29,9 @@ Plan local image fixtures and selection tests for WEBY-003. Schedule interactive
 
 At 12 updates daily, one detail request per listing would mean fewer than 1,200 scheduled detail requests. Discovery, retries and manual updates add work.
 
-Planning is paused while the owner gathers access information. Resume with WEBY-002. Decision 7 on purchase links remains open.
+**Decision 7 is accepted.** During WEBY-002, check whether [purchase links](docs/decisions/010-purchase-links.md) keep the exact selected options on eBay. Record any gaps without purchasing.
+
+Resume with WEBY-002 access status. Review the evidence, then prepare the WEBY-003 assignment for owner handoff.
 
 ## Planning references
 

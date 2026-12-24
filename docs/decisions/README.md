@@ -13,6 +13,7 @@ These records preserve the reasoning behind choices that affect future tasks. Se
 | [D007](007-product-imagery.md) | Use eBay photography, attribute-based galleries and placeholders | Accepted |
 | [D008](008-information-ownership.md) | Publish eligible listings automatically and preserve Weby choices | Accepted |
 | [D009](009-catalog-updates.md) | Share scheduled and manual catalog updates | Provisional pending WEBY-002 testing |
+| [D010](010-purchase-links.md) | Direct customers to the correct eBay listing | Accepted · Variant links await testing |
 
 ## Recording a decision
 
