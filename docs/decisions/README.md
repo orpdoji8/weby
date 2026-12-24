@@ -11,6 +11,7 @@ These records preserve the reasoning behind choices that affect future tasks. Se
 | [D005](005-product-attributes.md) | Support dynamic attributes across merchandise categories and defer the dictionary | Accepted |
 | [D006](006-pricing-and-availability.md) | Show reliable variant prices and let customers hide sold-out products | Accepted |
 | [D007](007-product-imagery.md) | Use eBay photography, attribute-based galleries and placeholders | Accepted |
+| [D008](008-information-ownership.md) | Publish eligible listings automatically and preserve Weby choices | Accepted |
 
 ## Recording a decision
 

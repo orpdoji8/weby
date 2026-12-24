@@ -71,7 +71,7 @@ First-release capabilities:
 
 These controls manage storefront presentation. Hiding, categorizing, or featuring a product must not modify its eBay listing.
 
-Future possibilities: homepage banner management, product description overrides, category ordering, detailed sync-log viewer, and SEO editing.
+Future options include homepage banner management, local product titles and descriptions, category ordering, detailed sync logs and SEO editing.
 
 ## 8. eBay integration
 
@@ -86,13 +86,23 @@ Integration rules:
 3. Confirmed ended or sold-out listings must not appear normally purchasable. Define precise display behavior and acceptable data age before implementing synchronization.
 4. Verify API access and suitability against the merchant's actual listings before selecting specific endpoints and finalizing the data model.
 
+### Publishing imported products
+
+Use eBay titles and descriptions for the MVP. Publish eligible new listings automatically after basic checks. Start with no featured status or local categories.
+
+Keep hidden products hidden. A new eBay listing ID creates a separate Weby product. See [D008](docs/decisions/008-information-ownership.md) for ownership and publication rules.
+
 ## 9. Conceptual data model
 
 These records describe required concepts, not a finalized database schema.
 
 ### Product
 
-For the MVP, each imported eBay listing maps to exactly one Weby product and each imported product points back to that listing alone. Keep the Weby ID separate from the eBay listing ID. Product information includes title, slug, description, images, condition, listing status, purchase URL, local category, visibility, featured status, creation/update timestamps and last successful sync time. Distinguish imported fields from local fields.
+Each imported eBay listing maps to one Weby product. Each product links back to that listing alone. Keep their IDs separate.
+
+Import title, description, images, condition, listing status and purchase URL. Weby manages the slug, categories, visibility and featured status.
+
+Track creation, update and last successful sync times separately.
 
 ### Variant
 
@@ -123,6 +133,8 @@ Defer enlargement, swipe gestures, zoom and advanced transitions to visual refin
 ### Category
 
 Name, slug, description, optional parent category, and display order.
+
+Products can belong to zero, one or multiple local categories. Keep eBay categories separate. Defer automatic matching.
 
 ### SiteContent — FUTURE; OUTSIDE THE FIRST RELEASE
 
@@ -190,7 +202,7 @@ Unapproved future ideas do not expand the MVP.
 - Google Merchant Center integration.
 - Direct checkout.
 - SiteContent editing, including banner/content management.
-- Product description overrides, category ordering, and a detailed sync-log viewer.
+- Local product titles and descriptions, category ordering, and a detailed sync-log viewer.
 
 This list conveys possibilities only. It does not establish priority, authorize implementation, or require supporting infrastructure now. Each addition needs its own business justification and scope discussion. Revisit scheduled synchronization if manual syncing proves insufficient to keep prices and availability reasonably current; no priority is assigned now.
 
